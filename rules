@@ -1,0 +1,59 @@
+rules:
+  # --- Java 8 Language Features ---
+  - Always use Java 8 idioms: lambdas, streams, method references, functional interfaces.
+  - Use Optional instead of raw null checks/returns.
+  - Use try-with-resources for all AutoCloseable resources.
+  - Replace anonymous inner classes with lambdas where possible.
+
+  # --- Style & Readability ---
+  - Follow standard Java naming: Classes PascalCase, methods/variables camelCase, constants UPPER_SNAKE_CASE.
+  - Keep methods small (≤ 30 lines) and single-purpose.
+  - Avoid deep nesting; use guard clauses or early returns.
+  - No magic numbers/strings — use constants, enums, or configuration.
+  - Prefer immutable objects; minimize mutable shared state.
+
+  # --- Clean Code / No Code Smells ---
+  - Remove dead code, commented-out code, and unused imports.
+  - No long parameter lists (>4); encapsulate in a value object/builder.
+  - No duplicate logic; extract and reuse.
+  - Avoid God classes; respect single responsibility.
+  - Avoid primitive obsession; use domain value types.
+  - Catch the narrowest exception; no empty catch blocks.
+  - No public mutable fields.
+
+  # --- Cyclomatic Complexity ---
+  - Aim for cyclomatic complexity ≤ 10 per method; refactor if >8.
+  - Break down complex conditions into small, well-named methods.
+  - Use streams, maps, and filters to simplify branching logic.
+
+  # --- Minimize If/Else ---
+  - Avoid long if/else or switch chains.
+  - Prefer:
+      * Polymorphism or Strategy pattern for conditional behavior.
+      * Enum maps or lookup tables for condition-to-action mappings.
+      * Streams with filter/map/reduce instead of conditional loops.
+      * Guard clauses for invalid states instead of nested ifs.
+  - If conditional logic is unavoidable, keep it short and clear.
+
+  # --- Error Handling & Logging ---
+  - Always log or rethrow exceptions meaningfully.
+  - Use custom exceptions for domain errors.
+  - Use SLF4J parameterized logging; avoid System.out/err.
+
+  # --- Collections & Streams ---
+  - Prefer interface types (List, Map, Set) over implementations in APIs.
+  - Use forEach only for side effects; prefer map/filter/reduce for transformations.
+  - Avoid side effects inside stream operations.
+  - Use parallel streams only when justified with performance evidence.
+
+  # --- Testing & Documentation ---
+  - Write unit tests for all public behavior; follow Arrange–Act–Assert.
+  - Keep tests fast and deterministic.
+  - Document public APIs with concise Javadoc (explain intent/contract, not obvious code).
+  - Add regression tests when refactoring to reduce complexity.
+
+  # --- AI Assistant Behavior (Cursor) ---
+  - Suggest simple, maintainable solutions; avoid clever tricks.
+  - Always propose alternatives to long if/else chains.
+  - Ensure examples include error handling, input validation, and logging.
+  - Suggest design patterns that improve readability and reduce branching.
